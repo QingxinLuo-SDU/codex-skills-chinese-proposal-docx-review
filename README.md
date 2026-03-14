@@ -69,3 +69,13 @@ Principles
 - Prioritizes sentence-level review over paragraph-only summaries
 - Keeps comments short and actionable
 - Skips language review for sentences containing Word math objects to avoid false positives
+
+License / 许可证
+
+- This project is released under the `MIT` License.
+- 本项目采用 `MIT` 许可证。
+
+Release Notes / 发布说明
+
+- See [RELEASE_NOTES.md](RELEASE_NOTES.md) for the initial public release notes.
+- 初次公开发布说明见 [RELEASE_NOTES.md](RELEASE_NOTES.md)。
