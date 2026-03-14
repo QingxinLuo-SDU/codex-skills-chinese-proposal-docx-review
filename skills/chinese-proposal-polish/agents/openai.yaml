@@ -1,0 +1,4 @@
+interface:
+  display_name: "Chinese Proposal Polish"
+  short_description: "Polish Chinese academic proposal writing"
+  default_prompt: "Polish Chinese proposal text with traceable revision suggestions."
