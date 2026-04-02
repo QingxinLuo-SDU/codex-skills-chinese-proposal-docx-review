@@ -1,4 +1,4 @@
 interface:
   display_name: "DOCX Review Bridge"
-  short_description: "Review Chinese academic DOCX with comments"
-  default_prompt: "Review Chinese academic DOCX files with traceable comments."
+  short_description: "Review Chinese academic DOCX or PDF files with traceable comments"
+  default_prompt: "Review Chinese academic DOCX or PDF files with traceable comments, and when possible preserve structure and export results in PDF format if requested."

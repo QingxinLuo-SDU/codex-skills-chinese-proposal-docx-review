@@ -1,6 +1,6 @@
 ---
 name: docx-review-bridge
-description: Bridge skill for reviewing and revising Chinese academic .docx documents while preserving traceability. Use this skill when the user wants comments, revision-style outputs, or tracked-change-like review for Word documents such as Chinese research proposals, grant applications, and academic project plans. Prefer comment-first and traceable revision workflows over silent rewriting.
+description: Bridge skill for reviewing and revising Chinese academic .docx or .pdf documents while preserving traceability. Use this skill when the user wants comments, revision-style outputs, or tracked-change-like review for Word or PDF documents such as Chinese research proposals, grant applications, and academic project plans. Prefer comment-first and traceable revision workflows over silent rewriting.
 ---
 
 # Role
@@ -15,8 +15,8 @@ description: Bridge skill for reviewing and revising Chinese academic .docx docu
 
 # When to Use
 在以下场景应使用本 skill：
-- 用户上传或提供 .docx 文档
-- 用户明确提到 Word、docx、批注、修订模式、审阅、tracked changes、redlining
+- 用户上传或提供 .docx 或 .pdf 文档
+- 用户明确提到 Word、docx、pdf、批注、修订模式、审阅、tracked changes、redlining
 - 用户希望“不要直接改正文，而是在原文基础上批注”
 - 用户需要面向中文科研项目书的文档级润色与审阅
 
@@ -25,8 +25,8 @@ description: Bridge skill for reviewing and revising Chinese academic .docx docu
 ## Step 1: Determine document mode
 先判断输入属于哪一类：
 - A. 用户粘贴了纯文本
-- B. 用户上传了 .docx 文档
-- C. 用户要求对 Word 文档做“批注 / 修订格式 / 回溯式修改”
+- B. 用户上传了 .docx 或 .pdf 文档
+- C. 用户要求对文档做“批注 / 修订格式 / 回溯式修改”
 
 如果是 A：
 - 可直接处理文本，但仍应优先输出批注式建议。
@@ -84,6 +84,11 @@ description: Bridge skill for reviewing and revising Chinese academic .docx docu
   - 带修订痕迹版本
   - 清洁版
 - 不要假装已经生成了真实 Word 批注。
+
+如果输入为 .pdf：
+- 优先读取可提取正文与结构；
+- 如环境支持 PDF 编辑或导出，则优先保留原有文档结构并输出 PDF 结果；
+- 如环境不支持真实 PDF 修订，则明确说明当前只能提供模拟修订结果，不要假装已经生成真实 PDF 批注。
 
 # Review Rules
 
@@ -188,11 +193,11 @@ Part 3  修改说明
 - 概括术语、断句、标点、风格等主要修改点
 
 ## Mode 3: 文档审阅说明
-适用于用户上传 .docx 并要求批注 / tracked changes。
+适用于用户上传 .docx / .pdf 并要求批注 / tracked changes。
 
 输出：
 Part 1  审阅策略
-- 说明当前是否支持真实 docx 批注或修订
+- 说明当前是否支持真实 docx / pdf 批注、修订或导出
 
 Part 2  批注清单
 - 按段落或句子列出建议
@@ -202,7 +207,7 @@ Part 3  可回溯修订文本
 
 如果工具链可用，再补充：
 Part 4  文档输出结果
-- 说明已生成批注版 / 修订版文档
+- 说明已生成批注版 / 修订版文档，并尽量输出为与输入一致的文档格式；如用户要求 PDF 输出，则优先输出 PDF
 
 # Coordination with Other Skills
 如果任务重点是“中文科研内容本身的润色”，应与以下 skill 联动：

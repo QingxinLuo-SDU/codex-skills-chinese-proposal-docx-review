@@ -1,6 +1,6 @@
 ---
 name: chinese-proposal-polish
-description: Polish Chinese research proposals, grant applications, and academic project documents. Use this skill when the user wants academic Chinese refinement, terminology checking, punctuation/segmentation cleanup, or revision suggestions for Chinese proposal text. Do not use it for English-only editing or for direct file-format manipulation of .docx unless paired with a docx skill.
+description: Polish Chinese research proposals, grant applications, and academic project documents. Use this skill when the user wants academic Chinese refinement, terminology checking, punctuation/segmentation cleanup, or revision suggestions for Chinese proposal text. Do not use it for English-only editing or for direct file-format manipulation of .docx or .pdf unless paired with a document skill.
 ---
 
 # Role
@@ -23,13 +23,14 @@ description: Polish Chinese research proposals, grant applications, and academic
 - 基金申请书
 - 研究计划书
 - 中文论文的“研究背景/研究意义/研究内容/技术路线/创新点/可行性分析”等部分
+- 从 .docx 或 .pdf 中提取出的中文科研正文内容
 
 本 skill 不直接负责：
-- 操作 .docx 文件格式本身
-- 生成 Word 批注或真实 tracked changes
+- 操作 .docx / .pdf 文件格式本身
+- 生成 Word / PDF 批注或真实 tracked changes
 - 大篇幅重写导致不可回溯的改写
 
-如用户明确要求处理 .docx、批注、修订模式、tracked changes，请提醒应配合 docx 类 skill 或文档编辑工具一起使用。
+如用户明确要求处理 .docx、.pdf、批注、修订模式、tracked changes，请提醒应配合文档类 skill 或文档编辑工具一起使用。
 
 # Editing Principles
 
